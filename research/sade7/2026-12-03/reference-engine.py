@@ -877,5 +877,5 @@ if args.audit_results:
   if rk>4:
    j=order[3];rca.append(dict(raceId=k,kazanan=ats[i]['name'],sira=rk,karsilastirma=ats[j]['name'],**{n:float(v) for n,v in zip(ACTIVE,c[i]-c[j])}))
  save_report('03-sonuc-ayri-denetim.csv',rr);save_report('04-rca.csv',rca)
- if rr:print('HELD_OUT_RETROSPECTIVE',stat([(r['sira'],r['logloss']) for r in rr]),'banko',sum(r['banko_arastirma'] for r in rr),flush=True)
+ if rr:print('HELD_OUT_RETROSPECTIVE',stat([(r['sira'],r['logloss']) for r in rr]),'banko',sum(r['banko_arastirma'] for r in rr),sum(r['banko_dogru'] for r in rr),flush=True)
 print('REPORT',DEST,flush=True)
